@@ -4,86 +4,265 @@
 
 <h1 align="center">PaneInk</h1>
 
-<p align="center"><strong>Draw naturally over anything on your Windows desktop.</strong></p>
+<p align="center"><strong>Draw over anything on Windows, Linux, macOS, and Android.</strong></p>
 
 <p align="center">
   <a href="../../releases/latest"><img alt="Download latest release" src="https://img.shields.io/badge/Download-Latest_release-22c55e?style=for-the-badge"></a>
-  <img alt="Windows 10 and 11" src="https://img.shields.io/badge/Windows-10_%7C_11-0078d4?style=for-the-badge&logo=windows11">
+  <img alt="Windows" src="https://img.shields.io/badge/Windows-10_%7C_11-0078d4?style=for-the-badge&logo=windows11">
+  <img alt="Linux" src="https://img.shields.io/badge/Linux-x64_%7C_ARM64-fcc624?style=for-the-badge&logo=linux&logoColor=000">
+  <img alt="macOS" src="https://img.shields.io/badge/macOS-Intel_%7C_Apple_Silicon-000000?style=for-the-badge&logo=apple">
+  <img alt="Android" src="https://img.shields.io/badge/Android-16%2B-3ddc84?style=for-the-badge&logo=android&logoColor=fff">
   <img alt="MIT License" src="https://img.shields.io/badge/License-MIT-64748b?style=for-the-badge">
 </p>
 
-PaneInk is a lightweight, pressure-sensitive drawing overlay built for quick explanations, presentations, lessons, reviews, and visual thinking. Toggle it on, draw over any app, then toggle it off without losing your ink.
+PaneInk is a lightweight annotation overlay for quick explanations, presentations, lessons, reviews, demos, and visual thinking. Desktop builds let you toggle the overlay on, draw over other applications, then return control to the desktop without deleting your ink. Android provides the same core idea through a floating draw-over-other-apps overlay.
 
 <p align="center">
   <a href="assets/PaneInk-demo.mp4"><img src="assets/PaneInk-demo.gif" alt="PaneInk demo: annotating a slide with pen, highlighter, arrow, text, badges and redaction" width="800"></a>
-  <br><sub>A 42-second walkthrough on an invented desktop. Click for the full-quality video.</sub>
+  <br><sub>Desktop walkthrough. Click for the full-quality video.</sub>
 </p>
 
-## Why PaneInk?
+## Downloads
 
-- **Natural pen input** — smooth pressure-sensitive strokes without artificial circular ends.
-- **Stays out of your way** — `Ctrl+Alt+1` is the only global hotkey PaneInk ever holds. Toggle the overlay off and every click goes straight back to the desktop; your ink comes back exactly as you left it when you toggle on again.
-- **A full toolset** — pen, highlighter, eraser, line, arrow, rectangle, circle, text labels, numbered step badges, and opaque redaction blocks, plus a bitmap drawing mode.
-- **Multi-monitor, DPI aware** — screenshots capture only the displays containing ink and copy straight to the clipboard; ink, pointer and captures stay aligned even across monitors with different scaling.
-- **Install your way** — a per-user installer (no administrator prompt) or a portable, self-contained ZIP. No separate .NET runtime to install either way.
-- **Optional auto-start** — the installer's checkbox, or the bundled script for the portable build, adds or removes PaneInk from Windows startup without administrator rights.
+Grab the latest build from the [Releases page](../../releases/latest).
 
-## Download and run
+Current releases include:
 
-Grab the latest release from the [Releases page](../../releases/latest).
+| Platform | Architecture | Download | Runtime included |
+| --- | --- | --- | --- |
+| Windows | x64 | `PaneInk-<version>-win-x64-setup.exe` | Yes |
+| Windows | x64 | `PaneInk-<version>-win-x64.zip` | Yes |
+| Linux | x64 | `PaneInk-<version>-linux-x64.tar.gz` | Yes |
+| Linux | ARM64 | `PaneInk-<version>-linux-arm64.tar.gz` | Yes |
+| macOS | Apple Silicon | `PaneInk-<version>-osx-arm64.tar.gz` | Yes |
+| macOS | Intel | `PaneInk-<version>-osx-x64.tar.gz` | Yes |
+| Android | Android 16 / API 36+ | `PaneInk-<version>-android.apk` | N/A |
 
-- **Installer** — run `PaneInk-<version>-win-x64-setup.exe`. It installs per user into `%LOCALAPPDATA%\Programs\PaneInk`, adds a Start Menu entry, offers to start PaneInk at sign-in, and registers an uninstaller in **Apps & features**.
-- **Portable ZIP** — extract `PaneInk-<version>-win-x64.zip` to a permanent folder and run `PaneInk.exe`.
+Every artifact also has a matching `.sha256` checksum file.
 
-> PaneInk is currently unsigned. Windows SmartScreen may ask you to confirm the first launch.
+## Windows
 
-Press `Ctrl+Alt+1` when you are ready to draw.
+### Installer
 
-## Essential shortcuts
+Run:
+
+```text
+PaneInk-<version>-win-x64-setup.exe
+```
+
+The installer:
+
+- installs per-user without requiring administrator rights;
+- installs into `%LOCALAPPDATA%\Programs\PaneInk`;
+- creates a Start Menu entry;
+- can start PaneInk automatically at sign-in;
+- registers PaneInk in **Apps & features** for uninstalling.
+
+### Portable
+
+Extract:
+
+```text
+PaneInk-<version>-win-x64.zip
+```
+
+Then run `PaneInk.exe`.
+
+No separate .NET runtime is required.
+
+> Windows builds are currently unsigned. SmartScreen may ask you to confirm the first launch.
+
+## Linux
+
+Choose the archive matching your CPU:
+
+```text
+PaneInk-<version>-linux-x64.tar.gz
+PaneInk-<version>-linux-arm64.tar.gz
+```
+
+Extract it, then run:
+
+```bash
+./PaneInk
+```
+
+The packaged application is self-contained; a system-wide .NET runtime is not required.
+
+PaneInk currently targets Linux desktops using X11/XWayland for global-hotkey and overlay behavior.
+
+For screenshots and clipboard integration, PaneInk can use common desktop helpers when available:
+
+- `grim`
+- `maim`
+- ImageMagick `import`
+- `wl-copy`
+- `xclip`
+
+The archive also includes `set-autostart.sh` for per-user autostart.
+
+## macOS
+
+Choose the build matching your Mac:
+
+- **Apple Silicon (M1/M2/M3/M4 and newer ARM Macs):** `PaneInk-<version>-osx-arm64.tar.gz`
+- **Intel Mac:** `PaneInk-<version>-osx-x64.tar.gz`
+
+Extract the archive and launch `PaneInk.app`.
+
+The package is self-contained and does not require a separate .NET installation.
+
+macOS screen capture uses the system `screencapture` utility and may require **Screen Recording** permission.
+
+The archive includes a `set-autostart.sh` helper that configures a per-user LaunchAgent.
+
+> macOS builds are currently not code-signed or notarized, so Gatekeeper may require manual approval for downloaded builds.
+
+## Android
+
+Download:
+
+```text
+PaneInk-<version>-android.apk
+```
+
+Requirements:
+
+- Android 16 or newer
+- API level 36+
+
+Install the APK by sideloading it, then:
+
+1. Open PaneInk.
+2. Tap **Grant overlay permission**.
+3. Enable **Draw over other apps** for PaneInk.
+4. Return to PaneInk.
+5. Tap **Start PaneInk overlay**.
+
+The floating PaneInk button and persistent notification control the overlay. Tapping the floating button arms or disarms drawing without requiring you to leave the app underneath.
+
+The Android package is a direct-sideload APK and is **not** a Google Play release.
+
+## Features
+
+### Desktop
+
+- Pressure-sensitive vector ink with configurable smoothing and width.
+- Pen, highlighter, eraser, line, arrow, rectangle, circle, text, numbered badges, and opaque redaction.
+- Undo, redo, clear-all, and draggable floating toolbar controls.
+- Toggle the overlay off without deleting annotations.
+- Monitor-aware and region screenshots.
+- Multi-monitor coordinate handling and display-topology awareness.
+- One always-on global shortcut instead of reserving a large system-wide hotkey set.
+- Per-user autostart support.
+- Self-contained release packages.
+
+Windows additionally provides native arbitrary color selection and bitmap drawing mode. Linux and macOS currently use vector drawing with toolbar color swatches.
+
+### Android
+
+Android uses a dedicated native overlay implementation rather than the desktop UI. It provides a floating control surface designed around drawing over other Android applications while respecting modern Android overlay restrictions.
+
+## Desktop controls
+
+Windows and Linux use `Ctrl+Alt+1`. macOS uses `Control+Option+1`.
 
 | Shortcut | Action |
 | --- | --- |
-| `Ctrl+Alt+1` | Toggle PaneInk (the only global hotkey — everything else below only works while it's on) |
-| `P` | Pen; press again to cycle colors forward |
+| `Ctrl+Alt+1` / `Control+Option+1` | Toggle the overlay |
+| `P` | Pen |
+| `H` | Highlighter |
 | `E` | Eraser |
-| `R` / `C` | Rectangle / circle |
-| `K` | Redact — an opaque block over anything that must not appear in a screenshot |
-| `B` | Toggle bitmap drawing mode |
+| `L` | Line |
+| `A` | Arrow |
+| `R` | Rectangle |
+| `C` | Circle |
+| `T` | Text |
+| `N` | Numbered badge |
+| `K` | Opaque redaction |
 | `Ctrl+Z` / `Ctrl+Y` | Undo / redo |
-| `Ctrl+S` | Capture each monitor containing ink |
+| `Ctrl+S` | Capture displays containing ink |
 | `Ctrl+Shift+S` | Capture a selected region |
-| `Ctrl+Del` | Clear all ink |
-| `Esc` | Cancel the current action, or toggle the overlay off — this never deletes your ink |
+| `Ctrl+Del` (Windows/Linux), `⌘⌫` (macOS) | Clear all ink |
+| `Esc` | Cancel the current action or disarm the overlay |
 
-`Shift+<key>` cycles a tool's color backward, and `Ctrl+P` opens the Windows color picker for the current tool. The floating toolbar (drag its grip to move it, or collapse it with the chevron) covers the rest — highlighter, line, arrow, text labels and numbered badges included.
+Tool shortcuts are active only while the overlay has focus. PaneInk keeps only its single overlay-toggle shortcut registered globally.
 
-## Start with Windows
+## Screenshots
 
-The installer offers this with its **Start PaneInk when I sign in** checkbox. For the portable ZIP, run the bundled script from the extracted folder:
+Desktop screenshots are saved as timestamped PNG files under the user's `Pictures/PaneInk` folder.
+
+- Windows uses native capture APIs.
+- Linux uses `grim`, `maim`, or ImageMagick `import`, depending on what is available.
+- macOS uses the built-in `screencapture` utility.
+
+Clipboard image copy is native on Windows and best-effort through platform helpers on Linux/macOS.
+
+## Start automatically
+
+### Windows portable build
+
+From the extracted folder:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\set-autostart.ps1 -Add
 ```
 
-Remove it at any time with:
+Remove it with:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\set-autostart.ps1 -Remove
 ```
 
-## Verify your download
+### Linux
 
-Each release includes a `.sha256` checksum file. In PowerShell:
-
-```powershell
-Get-FileHash .\PaneInk-*-win-x64.zip -Algorithm SHA256
+```bash
+./set-autostart.sh --add
+./set-autostart.sh --remove
 ```
 
-Compare the result with the hash inside the downloaded `.sha256` file.
+### macOS
+
+```bash
+./set-autostart.sh --add
+./set-autostart.sh --remove
+```
+
+## Verify your download
+
+Every published artifact has a matching `.sha256` file.
+
+### Windows PowerShell
+
+```powershell
+Get-FileHash .\PaneInk-* -Algorithm SHA256
+```
+
+### Linux
+
+```bash
+sha256sum PaneInk-*
+```
+
+### macOS
+
+```bash
+shasum -a 256 PaneInk-*
+```
+
+Compare the calculated value with the corresponding downloaded `.sha256` file.
 
 ## Requirements
 
-- Windows 10 or Windows 11
-- x64 processor
+| Platform | Minimum / target |
+| --- | --- |
+| Windows | Windows 10 or Windows 11, x64 |
+| Linux | x64 or ARM64 Linux desktop using X11/XWayland |
+| macOS | macOS 12+, Intel or Apple Silicon |
+| Android | Android 16 / API 36+ |
 
-PaneInk is licensed under the MIT License. The license is included in every release package; the application source is maintained in a private repository.
+Released desktop packages are self-contained; users do not need to install .NET separately.
+
+## License
+
+PaneInk is licensed under the MIT License. The license is included in the release packages. Application source is maintained separately.
