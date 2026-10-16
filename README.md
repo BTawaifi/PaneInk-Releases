@@ -24,7 +24,7 @@ PaneInk is a lightweight annotation overlay for quick explanations, presentation
 
 ## Downloads
 
-Grab the latest build from the [Releases page](../../releases/latest).
+Download [Android v1.1.3](../../releases/tag/v1.1.3) or [desktop v1.1.2](../../releases/tag/v1.1.2). Version 1.1.3 is an Android-only update; the desktop packages remain at v1.1.2.
 
 Current releases include:
 
@@ -134,14 +134,20 @@ Requirements:
 Install the APK by sideloading it, then:
 
 1. Open PaneInk.
-2. Tap **Grant overlay permission**.
+2. Tap **Grant overlay access**.
 3. Enable **Draw over other apps** for PaneInk.
 4. Return to PaneInk.
-5. Tap **Start PaneInk overlay**.
+5. Tap **Start PaneInk**.
 
 The floating PaneInk button and persistent notification control the overlay. Tapping the floating button arms or disarms drawing without requiring you to leave the app underneath.
 
-The Android package is a direct-sideload APK and is **not** a Google Play release.
+For optional two-finger scrolling, tap **Enable two-finger scrolling** in PaneInk, then enable **PaneInk two-finger scrolling** under Android Accessibility settings (under **Installed apps** on Samsung). Swipe vertically with two fingers, then lift both to replay the scroll in the app underneath. Scrolling starts after release. The service can perform gestures but does not read screen content. Disable it in Accessibility settings to remove the capability.
+
+During replay, the toolbar or floating button stays visible but briefly becomes translucent and non-touchable, then returns to its original state. Existing ink stays at its screen position. Some apps reject touches through overlays; disarm PaneInk to interact with those apps normally. An earlier tap-after-interruption test intermittently failed, although later device runs passed; interruption recovery is not guaranteed across devices and apps.
+
+Version 1.1.3 also adds clearer enabled-state feedback and spacing for the scrolling setup button, and thinner outlines across the setup, toolbar and floating-button icons.
+
+The Android package is development-signed for sideloading and is **not** a Google Play release. An APK signed with a different key cannot update an existing installation in place.
 
 ## Features
 
