@@ -7,7 +7,7 @@
 <p align="center"><strong>Draw over anything on Windows, Linux, macOS, and Android.</strong></p>
 
 <p align="center">
-  <a href="../../releases/latest"><img alt="Download latest release" src="https://img.shields.io/badge/Download-Latest_release-22c55e?style=for-the-badge"></a>
+  <a href="#downloads"><img alt="Find the download for your platform" src="https://img.shields.io/badge/Download-Choose_your_platform-22c55e?style=for-the-badge"></a>
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10_%7C_11-0078d4?style=for-the-badge&logo=windows11">
   <img alt="Linux" src="https://img.shields.io/badge/Linux-x64_%7C_ARM64-fcc624?style=for-the-badge&logo=linux&logoColor=000">
   <img alt="macOS" src="https://img.shields.io/badge/macOS-Intel_%7C_Apple_Silicon-000000?style=for-the-badge&logo=apple">
@@ -24,27 +24,23 @@ PaneInk is a lightweight annotation overlay for quick explanations, presentation
 
 ## Downloads
 
-Download [Android v1.1.3](../../releases/tag/v1.1.3) or [desktop v1.1.2](../../releases/tag/v1.1.2). Version 1.1.3 is an Android-only update; the desktop packages remain at v1.1.2.
+Choose your platform below. Releases are independent, so the newest GitHub tag may not contain your platform.
 
-Current releases include:
+| Platform | Current download | Notes |
+| --- | --- | --- |
+| Windows x64 | [v1.1.4 portable ZIP](https://github.com/BTawaifi/PaneInk-Releases/releases/download/v1.1.4/PaneInk-1.1.4-win-x64.zip) | Recommended; includes the Windows capture fixes. |
+| Windows x64 installer | [v1.1.2 installer](https://github.com/BTawaifi/PaneInk-Releases/releases/download/v1.1.2/PaneInk-1.1.2-win-x64-setup.exe) | Older fallback only; does not include the v1.1.4 capture fixes. |
+| Linux | [v1.1.2 x64 and ARM64](https://github.com/BTawaifi/PaneInk-Releases/releases/tag/v1.1.2) | Choose the archive matching your CPU. |
+| macOS | [v1.1.2 Apple Silicon and Intel](https://github.com/BTawaifi/PaneInk-Releases/releases/tag/v1.1.2) | Choose the archive matching your Mac. |
+| Android 16+ ARM64 | [v1.1.6 Drawing](https://github.com/BTawaifi/PaneInk-Releases/releases/download/v1.1.6/PaneInk-1.1.6-android-drawing.apk) or [v1.1.6 with Accessibility scrolling](https://github.com/BTawaifi/PaneInk-Releases/releases/download/v1.1.6/PaneInk-1.1.6-android-accessibility.apk) | Use Drawing unless you want two-finger scrolling through the overlay. |
 
-| Platform | Architecture | Download | Runtime included |
-| --- | --- | --- | --- |
-| Windows | x64 | `PaneInk-<version>-win-x64-setup.exe` | Yes |
-| Windows | x64 | `PaneInk-<version>-win-x64.zip` | Yes |
-| Linux | x64 | `PaneInk-<version>-linux-x64.tar.gz` | Yes |
-| Linux | ARM64 | `PaneInk-<version>-linux-arm64.tar.gz` | Yes |
-| macOS | Apple Silicon | `PaneInk-<version>-osx-arm64.tar.gz` | Yes |
-| macOS | Intel | `PaneInk-<version>-osx-x64.tar.gz` | Yes |
-| Android | Android 16 / API 36+ | `PaneInk-<version>-android.apk` | N/A |
-
-Every artifact also has a matching `.sha256` checksum file.
+Download checksums from the corresponding release: Windows v1.1.4 uses a SHA256SUMS file; v1.1.2 and Android v1.1.6 provide individual checksum files.
 
 ## Windows
 
-### Installer
+### Older installer (v1.1.2)
 
-Run:
+Use the v1.1.4 portable build above unless you specifically need the older installer. To use the installer, run:
 
 ```text
 PaneInk-<version>-win-x64-setup.exe
@@ -120,11 +116,7 @@ The archive includes a `set-autostart.sh` helper that configures a per-user Laun
 
 ## Android
 
-Download:
-
-```text
-PaneInk-<version>-android.apk
-```
+Choose one of the v1.1.6 APKs in [Downloads](#downloads). The Drawing variant does not request Accessibility; the Accessibility variant adds optional two-finger scrolling. Both use the Android overlay permission.
 
 Requirements:
 
@@ -145,7 +137,6 @@ For optional two-finger scrolling, tap **Enable two-finger scrolling** in PaneIn
 
 During replay, the toolbar or floating button stays visible but briefly becomes translucent and non-touchable, then returns to its original state. Existing ink stays at its screen position. Some apps reject touches through overlays; disarm PaneInk to interact with those apps normally. An earlier tap-after-interruption test intermittently failed, although later device runs passed; interruption recovery is not guaranteed across devices and apps.
 
-Version 1.1.3 also adds clearer enabled-state feedback and spacing for the scrolling setup button, and thinner outlines across the setup, toolbar and floating-button icons.
 
 The Android package is development-signed for sideloading and is **not** a Google Play release. An APK signed with a different key cannot update an existing installation in place.
 
@@ -154,7 +145,7 @@ The Android package is development-signed for sideloading and is **not** a Googl
 ### Desktop
 
 - Pressure-sensitive vector ink with configurable smoothing and width.
-- Pen, highlighter, eraser, line, arrow, rectangle, circle, text, numbered badges, and opaque redaction.
+- Pen, highlighter, eraser, line, arrow, rectangle, circle, text, numbered badges, and opaque redaction (Windows snapshot export).
 - Undo, redo, clear-all, and draggable floating toolbar controls.
 - Toggle the overlay off without deleting annotations.
 - Monitor-aware and region screenshots.
@@ -185,7 +176,7 @@ Windows and Linux use `Ctrl+Alt+1`. macOS uses `Control+Option+1`.
 | `C` | Circle |
 | `T` | Text |
 | `N` | Numbered badge |
-| `K` | Opaque redaction |
+| `K` | Opaque redaction (Windows for export) |
 | `Ctrl+Z` / `Ctrl+Y` | Undo / redo |
 | `Ctrl+S` | Capture displays containing ink |
 | `Ctrl+Shift+S` | Capture a selected region |
@@ -236,7 +227,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\set-autostart.ps1 -Rem
 
 ## Verify your download
 
-Every published artifact has a matching `.sha256` file.
+Verify each package against its matching `.sha256` file or the release’s `SHA256SUMS.txt`.
 
 ### Windows PowerShell
 
