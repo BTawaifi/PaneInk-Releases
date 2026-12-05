@@ -24,23 +24,22 @@ PaneInk is a lightweight annotation overlay for quick explanations, presentation
 
 ## Downloads
 
-Choose your platform below. Releases are independent, so the newest GitHub tag may not contain your platform.
+Choose a package from [PaneInk v1.1.7](https://github.com/BTawaifi/PaneInk-Releases/releases/tag/v1.1.7).
 
-| Platform | Current download | Notes |
+| Platform | Download | Notes |
 | --- | --- | --- |
-| Windows x64 | [v1.1.4 portable ZIP](https://github.com/BTawaifi/PaneInk-Releases/releases/download/v1.1.4/PaneInk-1.1.4-win-x64.zip) | Recommended; includes the Windows capture fixes. |
-| Windows x64 installer | [v1.1.2 installer](https://github.com/BTawaifi/PaneInk-Releases/releases/download/v1.1.2/PaneInk-1.1.2-win-x64-setup.exe) | Older fallback only; does not include the v1.1.4 capture fixes. |
-| Linux | [v1.1.2 x64 and ARM64](https://github.com/BTawaifi/PaneInk-Releases/releases/tag/v1.1.2) | Choose the archive matching your CPU. |
-| macOS | [v1.1.2 Apple Silicon and Intel](https://github.com/BTawaifi/PaneInk-Releases/releases/tag/v1.1.2) | Choose the archive matching your Mac. |
-| Android 16+ ARM64 | [v1.1.6 Drawing](https://github.com/BTawaifi/PaneInk-Releases/releases/download/v1.1.6/PaneInk-1.1.6-android-drawing.apk) or [v1.1.6 with Accessibility scrolling](https://github.com/BTawaifi/PaneInk-Releases/releases/download/v1.1.6/PaneInk-1.1.6-android-accessibility.apk) | Use Drawing unless you want two-finger scrolling through the overlay. |
+| Windows x64 | [Portable ZIP](https://github.com/BTawaifi/PaneInk-Releases/releases/download/v1.1.7/PaneInk-1.1.7-win-x64.zip) or [Installer](https://github.com/BTawaifi/PaneInk-Releases/releases/download/v1.1.7/PaneInk-1.1.7-win-x64-setup.exe) | Use the ZIP to run without installing. |
+| Linux | [x64](https://github.com/BTawaifi/PaneInk-Releases/releases/download/v1.1.7/PaneInk-1.1.7-linux-x64.tar.gz) or [ARM64](https://github.com/BTawaifi/PaneInk-Releases/releases/download/v1.1.7/PaneInk-1.1.7-linux-arm64.tar.gz) | Choose the archive matching your CPU. |
+| macOS | [Apple Silicon](https://github.com/BTawaifi/PaneInk-Releases/releases/download/v1.1.7/PaneInk-1.1.7-osx-arm64.tar.gz) or [Intel](https://github.com/BTawaifi/PaneInk-Releases/releases/download/v1.1.7/PaneInk-1.1.7-osx-x64.tar.gz) | Choose the archive matching your Mac. |
+| Android 16+ ARM64 | [Drawing](https://github.com/BTawaifi/PaneInk-Releases/releases/download/v1.1.7/PaneInk-1.1.7-android-drawing.apk) or [Accessibility scrolling](https://github.com/BTawaifi/PaneInk-Releases/releases/download/v1.1.7/PaneInk-1.1.7-android-accessibility.apk) | Use Drawing unless you want optional two-finger scrolling. If updating, choose the same variant you already use. |
 
-Download checksums from the corresponding release: Windows v1.1.4 uses a SHA256SUMS file; v1.1.2 and Android v1.1.6 provide individual checksum files.
+To verify a file, compare its SHA-256 with the digest GitHub shows under **Assets** on the [v1.1.7 release page](https://github.com/BTawaifi/PaneInk-Releases/releases/tag/v1.1.7). See [Verify your download](#verify-your-download) for commands.
 
 ## Windows
 
-### Older installer (v1.1.2)
+### Installer
 
-Use the v1.1.4 portable build above unless you specifically need the older installer. To use the installer, run:
+Download the installer from [Downloads](#downloads) and run:
 
 ```text
 PaneInk-<version>-win-x64-setup.exe
@@ -116,7 +115,7 @@ The archive includes a `set-autostart.sh` helper that configures a per-user Laun
 
 ## Android
 
-Choose one of the v1.1.6 APKs in [Downloads](#downloads). The Drawing variant does not request Accessibility; the Accessibility variant adds optional two-finger scrolling. Both use the Android overlay permission.
+Choose one of the APKs in [Downloads](#downloads). The Drawing variant does not request Accessibility; the Accessibility variant adds optional two-finger scrolling. Both use the Android overlay permission.
 
 Requirements:
 
@@ -227,7 +226,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\set-autostart.ps1 -Rem
 
 ## Verify your download
 
-Verify each package against its matching `.sha256` file or the release’s `SHA256SUMS.txt`.
+On the [v1.1.7 release page](https://github.com/BTawaifi/PaneInk-Releases/releases/tag/v1.1.7), expand **Assets** and find the SHA-256 digest next to the exact filename you downloaded. Calculate the hash locally with one of the commands below.
 
 ### Windows PowerShell
 
@@ -247,7 +246,7 @@ sha256sum PaneInk-*
 shasum -a 256 PaneInk-*
 ```
 
-Compare the calculated value with the corresponding downloaded `.sha256` file.
+Compare the calculated value with the 64 hexadecimal characters shown after `sha256:` on GitHub. If they differ, do not run the file.
 
 ## Requirements
 
